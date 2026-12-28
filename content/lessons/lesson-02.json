@@ -83,6 +83,20 @@
       }
     },
     {
+      "id": "w-pen",
+      "lao": "ເປັນ",
+      "romanization": "pěn",
+      "meaning": {
+        "de": "sein",
+        "ja": "〜だ、〜である"
+      },
+      "register": "neutral",
+      "note": {
+        "de": "Damit sagst du, was jemand ist, zum Beispiel Herkunft oder Beruf. Du kennst es schon aus ບໍ່ເປັນຫຍັງ.",
+        "ja": "出身や職業など、人が何であるかを言うときに使います。ບໍ່ເປັນຫຍັງの中にも入っています。"
+      }
+    },
+    {
       "id": "w-khon",
       "lao": "ຄົນ",
       "romanization": "khón",
@@ -92,8 +106,8 @@
       },
       "register": "neutral",
       "note": {
-        "de": "Mit einem Ländernamen dahinter nennst du die Herkunft: ຄົນລາວ heißt „Laotin“ oder „Laote“.",
-        "ja": "後ろに国の名前を付けると「〜人」になります。ຄົນລາວは「ラオス人」です。"
+        "de": "Mit einem Ländernamen dahinter nennst du die Herkunft: ເປັນຄົນລາວ heißt „Laotin sein“ oder „Laote sein“.",
+        "ja": "後ろに国の名前を付けると「〜人」になります。ເປັນຄົນລາວは「ラオス人だ」という意味です。"
       }
     },
     {
@@ -254,7 +268,17 @@
         "ja": "お名前は何ですか。"
       },
       "register": "polite",
-      "counterpartId": "s-your-name-casual"
+      "counterpartId": "s-your-name-casual",
+      "alternatives": [
+        [
+          "ຊື່",
+          "ຫຍັງ"
+        ]
+      ],
+      "blockedDistractors": [
+        "ໂຕ",
+        "ເປັນ"
+      ]
     },
     {
       "id": "s-your-name-casual",
@@ -286,10 +310,20 @@
       ],
       "meaning": {
         "de": "Wie heißt du?",
-        "ja": "名前は何ですか。（友だちに）"
+        "ja": "名前、何ていうの？"
       },
       "register": "casual",
-      "counterpartId": "s-your-name-polite"
+      "counterpartId": "s-your-name-polite",
+      "alternatives": [
+        [
+          "ຊື່",
+          "ຫຍັງ"
+        ]
+      ],
+      "blockedDistractors": [
+        "ເຈົ້າ",
+        "ເປັນ"
+      ]
     },
     {
       "id": "s-my-name",
@@ -323,7 +357,17 @@
         "de": "Ich heiße Noi.",
         "ja": "私の名前はノーイです。"
       },
-      "register": "neutral"
+      "register": "neutral",
+      "alternatives": [
+        [
+          "ຊື່",
+          "ນ້ອຍ"
+        ]
+      ],
+      "blockedDistractors": [
+        "ເຈົ້າ",
+        "ເປັນ"
+      ]
     },
     {
       "id": "s-where-from",
@@ -357,7 +401,19 @@
         "de": "Woher kommen Sie?",
         "ja": "どちらからいらっしゃいましたか。"
       },
-      "register": "polite"
+      "register": "polite",
+      "alternatives": [
+        [
+          "ມາຈາກ",
+          "ໃສ"
+        ]
+      ],
+      "blockedDistractors": [
+        "ໂຕ",
+        "ນ້ອຍ",
+        "ປະເທດ",
+        "ຄົນ"
+      ]
     },
     {
       "id": "s-from-germany",
@@ -399,7 +455,29 @@
         "de": "Ich komme aus Deutschland.",
         "ja": "私はドイツから来ました。"
       },
-      "register": "neutral"
+      "register": "neutral",
+      "alternatives": [
+        [
+          "ຂ້ອຍ",
+          "ມາຈາກ",
+          "ເຢຍລະມັນ"
+        ],
+        [
+          "ມາຈາກ",
+          "ປະເທດ",
+          "ເຢຍລະມັນ"
+        ],
+        [
+          "ມາຈາກ",
+          "ເຢຍລະມັນ"
+        ]
+      ],
+      "blockedDistractors": [
+        "ເຈົ້າ",
+        "ນ້ອຍ",
+        "ເປັນ",
+        "ຄົນ"
+      ]
     },
     {
       "id": "s-im-japanese",
@@ -413,8 +491,8 @@
           }
         },
         {
-          "lao": "ແມ່ນ",
-          "romanization": "mɛ̄ɛn",
+          "lao": "ເປັນ",
+          "romanization": "pěn",
           "gloss": {
             "de": "sein",
             "ja": "〜だ"
@@ -441,7 +519,25 @@
         "de": "Ich bin Japaner/in.",
         "ja": "私は日本人です。"
       },
-      "register": "neutral"
+      "register": "neutral",
+      "alternatives": [
+        [
+          "ເປັນ",
+          "ຄົນ",
+          "ຍີ່ປຸ່ນ"
+        ],
+        [
+          "ຂ້ອຍ",
+          "ຄົນ",
+          "ຍີ່ປຸ່ນ"
+        ]
+      ],
+      "blockedDistractors": [
+        "ເຈົ້າ",
+        "ນ້ອຍ",
+        "ມາຈາກ",
+        "ປະເທດ"
+      ]
     }
   ],
   "grammar": {

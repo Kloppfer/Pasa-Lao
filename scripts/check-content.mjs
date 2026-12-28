@@ -103,18 +103,58 @@ function checkDistinct(entries, path, label, read) {
   });
 }
 
-// Every entry needs enough others that differ in all values to serve as wrong options.
-function checkDistractors(entries, path, readAll) {
+// Every entry needs enough others that differ in all values, also from each other, as wrong options.
+function checkDistractors(entries, path, readAll, blocked = () => false) {
+  const fits = (a, b) => {
+    const other = readAll(b).map(comparable);
+    return a !== b && !blocked(a, b) && readAll(a).map(comparable).every((value, i) => value !== '' && value !== other[i]);
+  };
+  const canPick = (chosen, pool) =>
+    chosen.length > MIN_DISTRACTORS ||
+    pool.some((entry, i) => chosen.every((other) => fits(other, entry)) && canPick([...chosen, entry], pool.slice(i + 1)));
   entries.forEach((entry, index) => {
-    if (!isObject(entry)) return;
-    const own = readAll(entry).map(comparable);
-    const usable = objects(entries).filter(
-      (other) => other !== entry && readAll(other).map(comparable).every((value, i) => value !== '' && value !== own[i]),
-    );
-    if (usable.length < MIN_DISTRACTORS) {
-      fail(`${path}[${index}]`, `needs ${MIN_DISTRACTORS} clearly different entries for choices, found ${usable.length}`);
+    if (isObject(entry) && !canPick([entry], objects(entries))) {
+      fail(`${path}[${index}]`, `needs ${MIN_DISTRACTORS} clearly different entries for choices`);
     }
   });
+}
+
+// conflictsWith works in both directions, even if only one word lists the other.
+const wordsBlocked = (a, b) =>
+  [[a, b], [b, a]].some(([from, to]) => Array.isArray(from.conflictsWith) && from.conflictsWith.includes(to.id));
+
+function checkUnique(values, path) {
+  values.forEach((value, i) => {
+    if (values.indexOf(value) !== i) fail(`${path}[${i}]`, `duplicate "${value}"`);
+  });
+}
+
+function checkAlternatives(sentence, path) {
+  const own = objects(sentence.tokens).map((token) => token.lao);
+  const seen = new Set([own.join('|')]);
+  list(sentence.alternatives, path).forEach((alternative, i) => {
+    const place = `${path}[${i}]`;
+    const left = [...own];
+    list(alternative, place).forEach((lao, j) => {
+      const at = left.indexOf(lao);
+      if (at < 0) fail(`${place}[${j}]`, `"${lao}" is not an unused token of this sentence`);
+      else left.splice(at, 1);
+    });
+    if (!Array.isArray(alternative)) return;
+    const key = alternative.join('|');
+    if (seen.has(key)) fail(place, `"${alternative.join(' ')}" repeats the solution or another alternative`);
+    seen.add(key);
+  });
+}
+
+function checkBlockedDistractors(sentence, path, lessonTokens) {
+  const blocked = list(sentence.blockedDistractors, path);
+  const own = objects(sentence.tokens).map((token) => token.lao);
+  blocked.forEach((lao, i) => {
+    if (own.includes(lao)) fail(`${path}[${i}]`, `"${lao}" is a token of this sentence`);
+    else if (!lessonTokens.has(lao)) fail(`${path}[${i}]`, `"${lao}" is not a sentence token in this lesson`);
+  });
+  checkUnique(blocked, path);
 }
 
 function checkLesson(lesson, file) {
@@ -132,7 +172,7 @@ function checkLesson(lesson, file) {
   const words = list(lesson.words, 'words');
   words.forEach((word, i) => {
     const path = `words[${i}]`;
-    if (!checkKeys(word, path, ['id', 'lao', 'romanization', 'meaning', 'register'], ['note', 'audio'])) return;
+    if (!checkKeys(word, path, ['id', 'lao', 'romanization', 'meaning', 'register'], ['note', 'audio', 'conflictsWith'])) return;
     checkId(word.id, path);
     checkSpoken(word, path);
     checkLocalized(word.meaning, `${path}.meaning`);
@@ -158,9 +198,11 @@ function checkLesson(lesson, file) {
   });
 
   const sentences = list(lesson.sentences, 'sentences');
+  const lessonTokens = new Set(objects(sentences).flatMap((entry) => objects(entry.tokens)).map((token) => token.lao));
+  const optional = ['counterpartId', 'alternatives', 'blockedDistractors'];
   sentences.forEach((sentence, i) => {
     const path = `sentences[${i}]`;
-    if (!checkKeys(sentence, path, ['id', 'tokens', 'meaning', 'register'], ['counterpartId'])) return;
+    if (!checkKeys(sentence, path, ['id', 'tokens', 'meaning', 'register'], optional)) return;
     checkId(sentence.id, path);
     checkLocalized(sentence.meaning, `${path}.meaning`);
     checkRegister(sentence.register, path);
@@ -170,6 +212,10 @@ function checkLesson(lesson, file) {
       checkSpoken(token, tokenPath);
       checkLocalized(token.gloss, `${tokenPath}.gloss`);
     });
+    if ('alternatives' in sentence) checkAlternatives(sentence, `${path}.alternatives`);
+    if ('blockedDistractors' in sentence) {
+      checkBlockedDistractors(sentence, `${path}.blockedDistractors`, lessonTokens);
+    }
   });
 
   if (checkKeys(lesson.grammar, 'grammar', ['title', 'body', 'exampleSentenceIds'])) {
@@ -185,11 +231,22 @@ function checkLesson(lesson, file) {
   checkDistinct(words, 'words', 'lao', (word) => word.lao);
   checkDistinct(letters, 'letters', 'lao', (letter) => letter.lao);
   checkDistinct(letters, 'letters', 'sound', (letter) => letter.sound);
-  checkDistractors(words, 'words', (word) => [word.lao, ...LOCALES.map((locale) => word.meaning?.[locale])]);
+  const wordValues = (word) => [word.lao, word.romanization, ...LOCALES.map((locale) => word.meaning?.[locale])];
+  checkDistractors(words, 'words', wordValues, wordsBlocked);
   checkDistractors(letters, 'letters', (letter) => [letter.lao, letter.sound]);
 }
 
 function checkReferences(lesson, words, sentences) {
+  objects(lesson.words).forEach((word, i) => {
+    if (!('conflictsWith' in word)) return;
+    const path = `words[${i}].conflictsWith`;
+    const conflicts = list(word.conflictsWith, path);
+    conflicts.forEach((id, j) => {
+      if (id === word.id) fail(`${path}[${j}]`, 'must not name the word itself');
+      else if (!words.has(id)) fail(`${path}[${j}]`, `unknown word "${id}"`);
+    });
+    checkUnique(conflicts, path);
+  });
   objects(lesson.letters).forEach((letter, i) => {
     const path = `letters[${i}].exampleWordId`;
     const word = words.get(letter.exampleWordId);

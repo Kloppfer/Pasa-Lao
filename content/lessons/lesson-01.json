@@ -84,7 +84,10 @@
       "note": {
         "de": "Bestätigt etwas. Auf Fragen mit einem Verb wiederholst du oft einfach das Verb.",
         "ja": "内容が正しいと認める返事です。動詞を使った質問には、その動詞をくり返して答えることが多いです。"
-      }
+      },
+      "conflictsWith": [
+        "w-chao"
+      ]
     },
     {
       "id": "w-bo",
@@ -150,7 +153,10 @@
       "note": {
         "de": "Klingt etwas förmlich, eher bei einem längeren Abschied.",
         "ja": "少し改まった言い方で、しばらく会わないときによく合います。"
-      }
+      },
+      "conflictsWith": [
+        "w-sabaidee"
+      ]
     }
   ],
   "letters": [
@@ -268,7 +274,16 @@
         "ja": "お元気ですか。"
       },
       "register": "polite",
-      "counterpartId": "s-how-are-you-casual"
+      "counterpartId": "s-how-are-you-casual",
+      "alternatives": [
+        [
+          "ສະບາຍດີ",
+          "ບໍ"
+        ]
+      ],
+      "blockedDistractors": [
+        "ໂຕ"
+      ]
     },
     {
       "id": "s-how-are-you-casual",
@@ -300,10 +315,19 @@
       ],
       "meaning": {
         "de": "Wie geht’s dir?",
-        "ja": "元気ですか。（友だちに）"
+        "ja": "元気？"
       },
       "register": "casual",
-      "counterpartId": "s-how-are-you-polite"
+      "counterpartId": "s-how-are-you-polite",
+      "alternatives": [
+        [
+          "ສະບາຍດີ",
+          "ບໍ"
+        ]
+      ],
+      "blockedDistractors": [
+        "ເຈົ້າ"
+      ]
     },
     {
       "id": "s-im-fine",
@@ -329,7 +353,20 @@
         "de": "Mir geht es gut, danke.",
         "ja": "元気です。ありがとうございます。"
       },
-      "register": "neutral"
+      "register": "neutral",
+      "alternatives": [
+        [
+          "ຂອບໃຈ",
+          "ສະບາຍດີ"
+        ]
+      ],
+      "blockedDistractors": [
+        "ຫຼາຍ",
+        "ຫຼາຍໆ",
+        "ເດີ",
+        "ເຈົ້າ",
+        "ໂຕ"
+      ]
     },
     {
       "id": "s-thanks-polite",
@@ -356,7 +393,13 @@
         "ja": "本当にありがとうございます。"
       },
       "register": "polite",
-      "counterpartId": "s-thanks-casual"
+      "counterpartId": "s-thanks-casual",
+      "blockedDistractors": [
+        "ເຈົ້າ",
+        "ໂຕ",
+        "ຫຼາຍ",
+        "ເດີ"
+      ]
     },
     {
       "id": "s-thanks-casual",
@@ -388,10 +431,21 @@
       ],
       "meaning": {
         "de": "Vielen Dank dir!",
-        "ja": "どうもありがとうございます。（友だちに）"
+        "ja": "どうもありがとう！"
       },
       "register": "casual",
-      "counterpartId": "s-thanks-polite"
+      "counterpartId": "s-thanks-polite",
+      "alternatives": [
+        [
+          "ຂອບໃຈ",
+          "ຫຼາຍ"
+        ]
+      ],
+      "blockedDistractors": [
+        "ເຈົ້າ",
+        "ໂຕ",
+        "ຫຼາຍໆ"
+      ]
     },
     {
       "id": "s-bye-casual",
@@ -423,9 +477,20 @@
       ],
       "meaning": {
         "de": "Ich geh dann mal, tschüss!",
-        "ja": "お先に失礼しますね。（友だちに）"
+        "ja": "じゃあ、お先に！"
       },
-      "register": "casual"
+      "register": "casual",
+      "alternatives": [
+        [
+          "ໄປ",
+          "ກ່ອນ"
+        ]
+      ],
+      "blockedDistractors": [
+        "ເຈົ້າ",
+        "ໂຕ",
+        "ສະບາຍດີ"
+      ]
     }
   ],
   "grammar": {
