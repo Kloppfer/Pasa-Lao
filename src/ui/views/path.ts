@@ -34,7 +34,7 @@ export async function pathView(app: App): Promise<View> {
         ),
         h('p', {}, rich(localize(lesson.description))),
         done && status('check', 'done', t('path.done')),
-        session && status('half', 'started', t('path.started', { solved: session.solved, total: session.total })),
+        !done && session && status('half', 'started', t('path.started', { solved: session.solved, total: session.total })),
       ),
     );
   });

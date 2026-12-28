@@ -13,6 +13,15 @@ export async function currentKind(page: Page): Promise<Kind> {
   throw new Error('No exercise on screen');
 }
 
+// The app ignores taps right after a change of the screen.
+export const settled = (page: Page): Promise<void> => page.waitForTimeout(380);
+
+export async function tap(locator: Locator): Promise<void> {
+  await locator.waitFor();
+  await settled(locator.page());
+  await locator.click();
+}
+
 const textOf = async (locator: Locator): Promise<string> => ((await locator.count()) ? (await locator.first().innerText()).trim() : '');
 
 // Every reading of an entry that can be on screen.
@@ -70,6 +79,7 @@ async function answerBuild(page: Page, lesson: Lesson, locale: Locale, right: bo
 
 export async function answer(page: Page, lesson: Lesson, locale: Locale, right = true): Promise<void> {
   const kind = await currentKind(page);
+  await settled(page);
   await { choice: answerChoice, pairs: answerPairs, build: answerBuild }[kind](page, lesson, locale, right);
   await page.locator('.feedback').waitFor();
 }
@@ -78,7 +88,7 @@ export async function answer(page: Page, lesson: Lesson, locale: Locale, right =
 export async function proceed(page: Page): Promise<boolean> {
   const progress = page.locator('.progress');
   const more = (await progress.getAttribute('aria-valuenow')) !== (await progress.getAttribute('aria-valuemax'));
-  await page.locator('.feedback .button').click();
+  await tap(page.locator('.feedback .button'));
   await page.locator(more ? '.feedback' : '.done').waitFor({ state: more ? 'hidden' : 'visible' });
   return more;
 }

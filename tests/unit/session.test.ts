@@ -79,6 +79,40 @@ test('equal sentence tokens are interchangeable', () => {
   assert.throws(() => submitAnswer(state, { kind: 'build', bankIds: ['nope'] }), Error);
 });
 
+test('alternatives count as correct, also when shorter', () => {
+  const source = lesson();
+  source.sentences = [{ ...source.sentences[2]!, tokens: ['c', 'd', 'g'].map(token), alternatives: [[token('d').lao, token('g').lao]] }];
+  const state = advance(startSession(source, seeded(4)), 'build');
+  const exercise = state.queue[0]!;
+  assert.ok(exercise.kind === 'build');
+  const pick = (...names: string[]): Answer => ({
+    kind: 'build',
+    bankIds: names.map((name) => exercise.bank.find((entry) => entry.token.romanization === name)!.id),
+  });
+  assert.equal(submitAnswer(state, pick('c', 'd', 'g')).correct, true);
+  assert.equal(submitAnswer(state, pick('d', 'g')).correct, true);
+  assert.equal(submitAnswer(state, pick('g', 'd')).correct, false);
+  assert.equal(submitAnswer(state, pick('c', 'd')).correct, false);
+});
+
+test('a stored session is not resumed once the content forbids one of its exercises', () => {
+  const source = lesson();
+  const state = startSession(source, seeded(8));
+  const build = state.queue.find((e) => e.kind === 'build')!;
+  const extra = build.bank.find((entry) => !build.solution.includes(entry.token.lao))!;
+  const change = (patch: object) =>
+    lesson({ sentences: source.sentences.map((s) => (s.id === build.item.id ? { ...s, ...patch } : s)) });
+  assert.equal(resumeSession(change({ blockedDistractors: [extra.token.lao] }), state), null);
+  assert.equal(resumeSession(change({ alternatives: [[...build.solution].reverse()] }), state), null);
+  const pairs = state.queue.find((e) => e.kind === 'pairs')!;
+  const [a, b] = pairs.pairs;
+  const words = source.words.map((w) => (w.id === a!.id ? { ...w, conflictsWith: [b!.id] } : w));
+  assert.equal(resumeSession(lesson({ words }), state), null);
+  const old = structuredClone(state) as { queue: object[] };
+  old.queue.forEach((e) => delete (e as { alternatives?: unknown }).alternatives); // stored by an earlier version
+  assert.equal(resumeSession(source, old), null);
+});
+
 test('answers that do not fit throw', () => {
   const state = advance(startSession(lesson(), seeded(5)), 'choice');
   assert.throws(() => submitAnswer(state, { kind: 'pairs', mistakes: 0 }), Error);

@@ -28,7 +28,9 @@ function isCorrect(exercise: Exercise, answer: Answer): boolean {
       if (!entry) throw new Error(`Unknown bank token: ${id}`);
       return entry.token.lao;
     });
-    return chosen.length === exercise.solution.length && chosen.every((lao, i) => lao === exercise.solution[i]);
+    return [exercise.solution, ...exercise.alternatives].some(
+      (accepted) => chosen.length === accepted.length && chosen.every((lao, i) => lao === accepted[i]),
+    );
   }
   throw new Error(`Answer kind "${answer.kind}" does not fit exercise kind "${exercise.kind}"`);
 }

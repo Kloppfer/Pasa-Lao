@@ -106,6 +106,30 @@ function toSettings(value: unknown): Settings {
   };
 }
 
+function isProgress(value: unknown): value is LessonProgress {
+  if (typeof value !== 'object' || value === null) return false;
+  const { lessonId, completedAt, timesCompleted, lastMistakes } = value as Partial<LessonProgress>;
+  return (
+    typeof lessonId === 'string' &&
+    (completedAt === undefined || typeof completedAt === 'string') &&
+    typeof timesCompleted === 'number' &&
+    typeof lastMistakes === 'number'
+  );
+}
+
+// Every write raises the revision, also the one that clears a session. A tab that has not seen
+// the latest revision holds an outdated session and must not store it.
+interface SessionRecord {
+  revision: number;
+  state: SessionState | null;
+}
+
+function toRecord(value: unknown): SessionRecord {
+  if (typeof value !== 'object' || value === null) return { revision: 0, state: null };
+  if ('revision' in value && typeof value.revision === 'number') return value as SessionRecord;
+  return { revision: 0, state: value as SessionState }; // stored before revisions existed
+}
+
 export async function openStore(): Promise<Store> {
   const db = await openDatabase();
   let primary = db ? idbBackend(db) : null;
@@ -141,9 +165,33 @@ export async function openStore(): Promise<Store> {
     await get('settings', SETTINGS_KEY);
     await use(
       (backend) => backend.getAll('progress'),
-      (all) => (all as LessonProgress[]).forEach((entry) => remember('progress', entry.lessonId, entry)),
+      (all) => all.filter(isProgress).forEach((entry) => remember('progress', entry.lessonId, entry)),
     );
   }
+
+  const knownRevisions = new Map<string, number>();
+  // Session access runs strictly in order, so that each step knows the revision of the one before.
+  let lastStep: Promise<unknown> = Promise.resolve();
+  const inOrder = <T>(step: () => Promise<T>): Promise<T> => {
+    const result = lastStep.then(step, step);
+    lastStep = result;
+    return result;
+  };
+  const writeSession = (lessonId: string, state: SessionState | null): Promise<void> =>
+    inOrder(async () => {
+      const known = knownRevisions.get(lessonId) ?? 0;
+      let written = known;
+      await update('sessions', lessonId, (old) => {
+        const { revision } = toRecord(old);
+        if (state !== null && revision !== known) {
+          written = known;
+          return old; // another tab was faster
+        }
+        written = Math.max(revision, known) + 1;
+        return { revision: written, state } satisfies SessionRecord;
+      });
+      knownRevisions.set(lessonId, written);
+    });
 
   return {
     get persistent() {
@@ -158,26 +206,30 @@ export async function openStore(): Promise<Store> {
       return next as Settings;
     },
     async getAllProgress() {
-      return (await use((backend) => backend.getAll('progress'))) as LessonProgress[];
+      return (await use((backend) => backend.getAll('progress'))).filter(isProgress);
     },
     async completeLesson(lessonId, mistakes) {
       const completedAt = new Date().toISOString();
       const next = await update('progress', lessonId, (old): LessonProgress => ({
         lessonId,
         completedAt,
-        timesCompleted: ((old as LessonProgress | undefined)?.timesCompleted ?? 0) + 1,
+        timesCompleted: (isProgress(old) ? old.timesCompleted : 0) + 1,
         lastMistakes: mistakes,
       }));
       return next as LessonProgress;
     },
     async getSession(lessonId) {
-      return ((await get('sessions', lessonId)) as SessionState | undefined) ?? null;
+      return inOrder(async () => {
+        const { revision, state } = toRecord(await get('sessions', lessonId));
+        knownRevisions.set(lessonId, revision);
+        return state;
+      });
     },
     async saveSession(state) {
-      await update('sessions', state.lessonId, () => state);
+      await writeSession(state.lessonId, state);
     },
     async clearSession(lessonId) {
-      await update('sessions', lessonId, () => undefined);
+      await writeSession(lessonId, null);
     },
   };
 }

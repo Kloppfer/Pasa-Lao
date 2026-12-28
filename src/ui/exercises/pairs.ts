@@ -1,6 +1,6 @@
 import { localize, t } from '../../core/i18n.ts';
 import type { Answer, ChoiceOption, Exercise } from '../../core/types.ts';
-import { h, hidden, icon, lao, rich, romanization } from '../dom.ts';
+import { h, hidden, icon, lao, reveal, rich, romanization } from '../dom.ts';
 import { wordEntry } from '../parts.ts';
 
 type Pairs = Extract<Exercise, { kind: 'pairs' }>;
@@ -49,6 +49,7 @@ export function pairsExercise(exercise: Pairs, answer: (given: Answer) => boolea
         h('p', {}, icon('cross'), h('span', {}, t('practice.pairWrong'))),
         ...(meaning ? [wordEntry({ lao: text, romanization: latin, meaning })] : []),
       );
+      reveal(message);
       return;
     }
     for (const { element } of [first, card]) {

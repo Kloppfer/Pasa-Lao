@@ -3,11 +3,12 @@ import { localize, t } from '../../core/i18n.ts';
 import { submitAnswer } from '../../core/session.ts';
 import type { Answer, Exercise, Lesson } from '../../core/types.ts';
 import type { App, View } from '../app.ts';
-import { h, icon, rich } from '../dom.ts';
+import { h, icon, reveal, rich } from '../dom.ts';
 import { buildExercise } from '../exercises/build.ts';
 import { choiceExercise } from '../exercises/choice.ts';
 import { pairsExercise } from '../exercises/pairs.ts';
 import { button, iconLink, letterHeadline, romanizationSwitch, tokenRow, wordEntry } from '../parts.ts';
+import { ignoreTaps } from '../taps.ts';
 
 function solutionOf(exercise: Exercise, lesson: Lesson): HTMLElement | null {
   if (exercise.kind === 'pairs') return null;
@@ -18,6 +19,13 @@ function solutionOf(exercise: Exercise, lesson: Lesson): HTMLElement | null {
   if (letter) return h('div', { class: 'solution-letter' }, letterHeadline(letter), h('p', {}, rich(localize(letter.hint))));
   const sentence = lesson.sentences.find((entry) => entry.id === id);
   return sentence ? tokenRow(sentence.tokens) : null;
+}
+
+// True if the learner built an accepted sentence other than the usual one.
+function isAlternative(exercise: Exercise, given: Answer): boolean {
+  if (exercise.kind !== 'build' || given.kind !== 'build') return false;
+  const chosen = given.bankIds.map((id) => exercise.bank.find((entry) => entry.id === id)?.token.lao);
+  return chosen.length !== exercise.solution.length || chosen.some((lao, i) => lao !== exercise.solution[i]);
 }
 
 export function practiceView(app: App, lesson: Lesson): View | null {
@@ -48,11 +56,10 @@ export function practiceView(app: App, lesson: Lesson): View | null {
     }
     showProgress();
 
-    let title = result.correct ? t('practice.correct') : t('practice.wrong');
-    let clean = result.correct;
+    const showSolution = !result.correct || isAlternative(result.solution, given);
+    let title = t(!result.correct ? 'practice.wrong' : showSolution ? 'practice.correctAlternative' : 'practice.correct');
     if (given.kind === 'pairs') {
-      clean = given.mistakes === 0;
-      title = clean ? t('practice.pairsClean') : t('practice.pairsMistakes', { count: given.mistakes });
+      title = given.mistakes === 0 ? t('practice.pairsClean') : t('practice.pairsMistakes', { count: given.mistakes });
     }
     const next = button(state.finished ? t('practice.finish') : t('practice.continue'), 'primary', () => {
       if (state.finished) app.go({ name: 'done', lessonId: lesson.id }, { replace: true });
@@ -65,13 +72,15 @@ export function practiceView(app: App, lesson: Lesson): View | null {
         'div',
         { id: 'feedback', class: 'feedback-text' },
         h('p', { class: 'feedback-title' }, icon(result.correct ? 'check' : 'cross'), h('span', {}, title)),
-        !result.correct && solutionOf(result.solution, lesson),
+        showSolution && solutionOf(result.solution, lesson),
         !result.correct && h('p', { class: 'aside' }, t('practice.again')),
       ),
       next,
     );
     footer.hidden = false;
+    ignoreTaps();
     next.focus({ preventScroll: true });
+    queueMicrotask(() => reveal(next)); // after the exercise has marked its answers
     return result.correct;
   };
 
@@ -84,6 +93,7 @@ export function practiceView(app: App, lesson: Lesson): View | null {
     const heading = h('h1', { tabindex: -1 }, t(`practice.${exercise.kind === 'choice' ? exercise.mode : exercise.kind}`));
     stage.dataset['exercise'] = exercise.id;
     stage.replaceChildren(heading, content);
+    ignoreTaps();
     if (moveFocus) {
       window.scrollTo(0, 0);
       heading.focus({ preventScroll: true });

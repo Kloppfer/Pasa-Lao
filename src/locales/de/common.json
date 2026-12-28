@@ -9,7 +9,7 @@
   "romanization": "Umschrift",
   "polite": "höflich",
   "casual": "locker",
-  "memoryNotice": "Dieser Browser speichert deinen Fortschritt nicht dauerhaft. Er geht verloren, sobald du die App schließt. Öffne sie in einem normalen Fenster statt im privaten Modus.",
+  "memoryNotice": "Dein Fortschritt wird gerade nicht dauerhaft gespeichert und geht beim Schließen der App verloren. Das kann am privaten Modus, an gesperrten Websitedaten oder an vollem Speicher liegen. Lade die App neu oder prüfe die Einstellungen deines Browsers.",
   "updateReady": "Eine neue Version ist da.",
   "updateNow": "Jetzt laden",
   "startError": "Die App konnte nicht starten. Lade die Seite neu.",

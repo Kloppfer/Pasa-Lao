@@ -1,4 +1,4 @@
-import { choiceParts, lettersConflict, pairOption, wordsConflict, type ChoiceMode } from './options.ts';
+import { choiceParts, isBlockedDistractor, lettersConflict, pairOption, wordsConflict, type ChoiceMode } from './options.ts';
 import type { Exercise, Lesson, Letter, Sentence, SentenceToken, Word } from './types.ts';
 
 const TARGET = 12;
@@ -86,15 +86,19 @@ function buildExercise(lesson: Lesson, sentence: Sentence, random: Random): Exer
   const sources = lesson.sentences.filter((other) => other.register !== opposite);
   for (const token of shuffle(sources.flatMap((entry) => entry.tokens), random)) {
     if (distractors.length === MAX_DISTRACTORS) break;
+    if (isBlockedDistractor(sentence, token)) continue;
     if ([...forbidden, ...distractors].every((other) => !sharesMeaning(other, token))) distractors.push(token);
   }
   const solution = sentence.tokens.map((token) => token.lao);
+  const alternatives = sentence.alternatives ?? [];
   let bank = shuffle(
     [...sentence.tokens, ...distractors].map((token, i) => ({ id: `${sentence.id}:t${i}`, token })),
     random,
   );
-  // Do not show the answer already in order.
-  if (solution.every((lao, i) => bank[i]?.token.lao === lao)) bank = [...bank.slice(1), bank[0]!];
+  // Do not show an answer already in order.
+  const givesAwayAnswer = (): boolean =>
+    [solution, ...alternatives].some((accepted) => accepted.every((lao, i) => bank[i]?.token.lao === lao));
+  for (let i = 1; i < bank.length && givesAwayAnswer(); i++) bank = [...bank.slice(1), bank[0]!];
   return {
     kind: 'build',
     id: `${lesson.id}:build:${sentence.id}`,
@@ -103,6 +107,7 @@ function buildExercise(lesson: Lesson, sentence: Sentence, random: Random): Exer
     register: sentence.register,
     bank,
     solution,
+    alternatives,
   };
 }
 

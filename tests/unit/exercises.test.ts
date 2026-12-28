@@ -2,9 +2,10 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { lessons } from '../../src/core/content.ts';
 import { createExercises } from '../../src/core/exercises.ts';
+import { startSession, submitAnswer } from '../../src/core/session.ts';
 import { lettersConflict, wordsConflict } from '../../src/core/options.ts';
 import type { Exercise, Lesson } from '../../src/core/types.ts';
-import { lesson, letter, seeded, sentence, word } from '../fixtures/lesson.ts';
+import { lesson, letter, seeded, sentence, token, word } from '../fixtures/lesson.ts';
 
 const seeds = Array.from({ length: 200 }, (_, i) => i + 1);
 
@@ -77,6 +78,43 @@ test('words or letters with equal meaning, sound or Lao never meet', () => {
   for (const seed of seeds) check(source, createExercises(source, seeded(seed)));
 });
 
+test('words marked as conflicting never meet, whichever of them carries the mark', () => {
+  const words = Array.from({ length: 10 }, (_, i) => word(i + 1));
+  words[2] = { ...words[2]!, conflictsWith: ['w-7'] };
+  let checked = 0;
+  for (const seed of seeds) {
+    for (const exercise of createExercises(lesson({ words }), seeded(seed))) {
+      if (exercise.kind === 'build') continue;
+      const ids = (exercise.kind === 'pairs' ? exercise.pairs : exercise.options).map((entry) => entry.id);
+      if (ids.includes('w-3') || ids.includes('w-7')) checked++;
+      assert.ok(!(ids.includes('w-3') && ids.includes('w-7')), exercise.id);
+    }
+  }
+  assert.ok(checked > 0);
+});
+
+test('blocked distractors stay out of the bank, alternatives are passed on and never given away', () => {
+  const accepted = [[token('d').lao, token('c').lao]];
+  const source = lesson();
+  source.sentences[2] = sentence('s-3', ['c', 'd'], { blockedDistractors: [token('e').lao, token('a').lao], alternatives: accepted });
+  let seen = 0;
+  for (const seed of seeds) {
+    for (const exercise of createExercises(source, seeded(seed))) {
+      if (exercise.kind !== 'build') continue;
+      if (exercise.item.id !== 's-3') {
+        assert.deepEqual(exercise.alternatives, []);
+        continue;
+      }
+      seen++;
+      const bank = exercise.bank.map((entry) => entry.token.romanization);
+      assert.ok(!bank.includes('e') && !bank.includes('a'), bank.join());
+      assert.ok(!['c d', 'd c'].includes(bank.slice(0, 2).join(' ')), bank.join());
+      assert.deepEqual(exercise.alternatives, accepted);
+    }
+  }
+  assert.ok(seen > 0);
+});
+
 test('does not fail for small or unusual lessons', () => {
   const tiny = lesson({ words: [word(1)], letters: [letter(1), letter(2)], sentences: [sentence('s', ['a', 'b'])] });
   const exercises = createExercises(tiny, seeded(1));
@@ -101,6 +139,34 @@ test('real content, if present', { skip: lessons.length === 0 && 'no lessons in 
       assert.ok(exercises.length >= 10 && exercises.length <= 15, `${source.id}: ${exercises.length}`);
     }
   }
+});
+
+test('real sentences: every alternative is accepted, no blocked distractor and no conflicting words appear', () => {
+  const accepted = new Set<string>();
+  const expected = lessons.flatMap((source) => source.sentences.flatMap((s) => (s.alternatives ?? []).map((words) => `${s.id}: ${words.join(' ')}`)));
+  for (const source of lessons) {
+    for (const seed of seeds) {
+      const state = startSession(source, seeded(seed));
+      for (const exercise of state.queue) {
+        if (exercise.kind !== 'build') {
+          const ids = (exercise.kind === 'pairs' ? exercise.pairs : exercise.options).map((entry) => entry.id);
+          for (const w of source.words.filter((entry) => ids.includes(entry.id))) {
+            assert.ok(!w.conflictsWith?.some((id) => ids.includes(id)), `${exercise.id}: ${w.id}`);
+          }
+          continue;
+        }
+        const current = source.sentences.find((s) => s.id === exercise.item.id)!;
+        assert.ok(!exercise.bank.some((entry) => current.blockedDistractors?.includes(entry.token.lao)), exercise.id);
+        for (const words of current.alternatives ?? []) {
+          const free: typeof exercise.bank = [...exercise.bank];
+          const bankIds: string[] = words.map((lao: string) => free.splice(free.findIndex((entry) => entry.token.lao === lao), 1)[0]!.id);
+          assert.equal(submitAnswer({ ...state, queue: [exercise] }, { kind: 'build', bankIds }).correct, true);
+          accepted.add(`${current.id}: ${words.join(' ')}`);
+        }
+      }
+    }
+  }
+  assert.deepEqual([...accepted].sort(), expected.sort());
 });
 
 test('sentence banks never offer tokens that only occur in the opposite register', () => {

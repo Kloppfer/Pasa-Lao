@@ -7,6 +7,7 @@ import type { App, View } from './app.ts';
 import { h, icon } from './dom.ts';
 import { enableOffline } from './offline.ts';
 import { button, link } from './parts.ts';
+import { guardTaps, ignoreTaps } from './taps.ts';
 import { parseRoute, routeHash, type Route } from './routes.ts';
 import { doneView } from './views/done.ts';
 import { lessonView } from './views/lesson.ts';
@@ -32,6 +33,24 @@ async function start(): Promise<void> {
   let rendering = 0;
   let activateUpdate: (() => void) | null = null;
 
+  // Keeps the address in step with the view. Neighbouring entries never share an address,
+  // because the back button would then seem dead.
+  const setAddress = (target: Route, replace: boolean): void => {
+    const current = routeHash(route);
+    const next = routeHash(target);
+    route = target;
+    if (next === current) return;
+    try {
+      const url = location.href.split('#')[0] + next;
+      const state = history.state as { previous?: string } | null; // survives a reload
+      if (!replace) history.pushState({ previous: current }, '', url);
+      else if (state?.previous === next) history.back();
+      else history.replaceState(state, '', url);
+    } catch {
+      // Some preview frames forbid history changes; the app still moves on.
+    }
+  };
+
   const app: App = {
     store,
     lessons,
@@ -47,14 +66,8 @@ async function start(): Promise<void> {
       return resumeSession(lesson, await store.getSession(lesson.id));
     },
     go(target, { replace = false } = {}) {
-      try {
-        const url = location.href.split('#')[0] + routeHash(target);
-        if (replace) history.replaceState(null, '', url);
-        else history.pushState(null, '', url);
-      } catch {
-        // Some preview frames forbid history changes; the app still moves on.
-      }
-      route = target;
+      ignoreTaps();
+      setAddress(target, replace);
       void render(true);
     },
     async updateSettings(patch) {
@@ -84,12 +97,7 @@ async function start(): Promise<void> {
   };
 
   const redirect = (target: Route): Promise<View> => {
-    try {
-      history.replaceState(null, '', location.href.split('#')[0] + routeHash(target));
-    } catch {
-      // See go().
-    }
-    route = target;
+    setAddress(target, true);
     return createView(target);
   };
 
@@ -114,6 +122,7 @@ async function start(): Promise<void> {
       view.node,
       ...(view.area ? [h('div', { class: 'dock' }, updateNotice(), navigation(view.area))] : []),
     );
+    ignoreTaps();
     document.title = t('common.pageTitle', { title: view.title });
     if (moveFocus) {
       window.scrollTo(0, 0);
@@ -122,7 +131,9 @@ async function start(): Promise<void> {
   };
 
   window.addEventListener('hashchange', () => {
-    route = parseRoute(location.hash);
+    const target = parseRoute(location.hash);
+    if (routeHash(target) === routeHash(route)) return; // the view is already there, see setAddress()
+    route = target;
     void render(true);
   });
   // Links are handled here because "#/..." does not resolve reliably inside preview frames.
@@ -131,9 +142,10 @@ async function start(): Promise<void> {
     const target = (event.target as Element).closest('a')?.getAttribute('href');
     if (!target?.startsWith('#/')) return;
     event.preventDefault();
-    app.go(parseRoute(target));
+    app.go(parseRoute(target), { replace: route.name === 'practice' });
   });
 
+  guardTaps(root);
   applyLocale(app);
   applyRomanization(app);
   await render(false);

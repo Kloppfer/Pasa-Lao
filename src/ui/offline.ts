@@ -9,10 +9,14 @@ async function register(onUpdateReady: (activate: () => void) => void): Promise<
   const offer = (worker: ServiceWorker): void =>
     onUpdateReady(() => {
       // Only this page reloads; others keep running with what they have loaded.
+      const reloadIfDone = (): boolean => {
+        const done = worker.state === 'activated' || worker.state === 'redundant';
+        if (done) location.reload();
+        return done;
+      };
+      if (reloadIfDone()) return; // already accepted in another tab
       // "controllerchange" would miss pages without a controller, for example after a forced reload.
-      worker.addEventListener('statechange', () => {
-        if (worker.state === 'activated') location.reload();
-      });
+      worker.addEventListener('statechange', reloadIfDone);
       worker.postMessage('activate-update');
     });
   const watch = (worker: ServiceWorker | null): void => {

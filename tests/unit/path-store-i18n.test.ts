@@ -65,11 +65,14 @@ test('texts by key, with placeholders and fallbacks', () => {
   setLocale('ja');
   assert.equal(getLocale(), 'ja');
   assert.equal(t('common.pageTitle', { title: 'X' }), 'X – Pasa Lao');
+  assert.equal(t('common.navSettings'), '設定');
+  assert.equal(t('path.lessonPrefix', { number: 2 }), 'レッスン2：');
   assert.equal(t('common.missing'), 'common.missing');
   assert.equal(t('nothing'), 'nothing');
   assert.equal(t('common.toString'), 'common.toString');
   assert.equal(localize({ de: 'Haus', ja: '家' }), '家');
   setLocale('de');
   assert.equal(t('common.pageTitle'), '{title} – Pasa Lao');
+  assert.equal(t('common.navSettings'), 'Einstellungen');
   assert.equal(localize({ de: 'Haus', ja: '家' }), 'Haus');
 });

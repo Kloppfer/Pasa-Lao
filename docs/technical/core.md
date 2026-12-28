@@ -29,7 +29,10 @@
 - Jedes Wort und Zeichen kommt vor; nicht jeder Satz
 - Wortablenker: in Laotisch, Umschrift und Bedeutung (de, ja) verschieden
 - Zeichenablenker: in Laotisch und Laut verschieden, gleiche Art bevorzugt
-- Satzablenker: höchstens 2, nicht aus der Gegenform des Satzes
+- Satzablenker: höchstens 2, nicht aus der Gegenform des Satzes und nie aus `blockedDistractors`
+- `conflictsWith`: wirkt in beide Richtungen, bei Auswahl und Paaren, auch zwischen zwei Ablenkern
+- `alternatives` zählen als richtig; `submitAnswer` meldet den Unterschied nicht, die Oberfläche vergleicht mit `solution`
+- Gespeicherte Sitzungen, die neuen Sperren oder Alternativen widersprechen, werden nicht fortgesetzt
 
 ## Stolperfallen
 
@@ -47,5 +50,8 @@
   - die Typprüfung nutzt die DOM-Bibliothek; Worker-Typen lokal deklarieren
 - Manifest und Icons gehören nach `public/`
 - Speicher: fällt die Datenbank später aus, geht es im RAM weiter (`persistent` wird `false`); noch nicht gelesene Sitzungen fehlen dann
+- Ungültige Einträge im Fortschritt werden übersprungen, nicht gelöscht
+- Sitzungen liegen als `{ revision, state }` in der Datenbank. Jeder Schreibvorgang erhöht `revision`, auch `clearSession` (dann `state: null`)
+- Hat ein anderer Tab inzwischen geschrieben, verwirft `saveSession` den älteren Stand ohne Fehler. Vor dem Speichern daher `getSession` aufrufen
 - `completedAt` ist der Zeitpunkt des letzten Abschlusses
 - Sprache: der erste Eintrag mit `de` oder `ja` in `navigator.languages` gewinnt

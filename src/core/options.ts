@@ -1,5 +1,5 @@
 // Builds answer options from lesson items and decides when two of them would both be correct.
-import type { ChoiceOption, Letter, Word } from './types.ts';
+import type { ChoiceOption, Letter, Sentence, SentenceToken, Word } from './types.ts';
 
 export type ChoiceMode = 'lao-to-meaning' | 'meaning-to-lao' | 'letter-to-sound' | 'sound-to-letter';
 
@@ -7,11 +7,18 @@ const norm = (text: string): string => text.normalize('NFC').trim().toLowerCase(
 
 export function wordsConflict(a: Word, b: Word): boolean {
   return (
+    (a.conflictsWith?.includes(b.id) ?? false) ||
+    (b.conflictsWith?.includes(a.id) ?? false) ||
     norm(a.lao) === norm(b.lao) ||
     norm(a.romanization) === norm(b.romanization) ||
     norm(a.meaning.de) === norm(b.meaning.de) ||
     norm(a.meaning.ja) === norm(b.meaning.ja)
   );
+}
+
+// Tokens the lesson content excludes, because they would allow another arguable answer.
+export function isBlockedDistractor(sentence: Sentence, token: SentenceToken): boolean {
+  return sentence.blockedDistractors?.some((lao) => norm(lao) === norm(token.lao)) ?? false;
 }
 
 export function lettersConflict(a: Letter, b: Letter): boolean {

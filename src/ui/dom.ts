@@ -43,6 +43,12 @@ export function hidden(text: string): HTMLElement {
   return h('span', { class: 'visually-hidden' }, text);
 }
 
+// Scrolls only if needed: bars are not pinned when space is short, see --pin in styles.css.
+export function reveal(element: HTMLElement): void {
+  const { top, bottom } = element.getBoundingClientRect();
+  if (top < 0 || bottom > window.innerHeight) element.scrollIntoView({ block: 'end' });
+}
+
 const ICONS = {
   back: 'M15 4 7 12l8 8',
   close: 'M5 5l14 14M19 5 5 19',
