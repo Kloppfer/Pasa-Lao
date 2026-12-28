@@ -1,0 +1,9 @@
+{
+  "title": "レッスン一覧",
+  "lessonPrefix": "レッスン{number}：",
+  "next": "次のレッスン",
+  "done": "完了",
+  "started": "途中です（{total}問中{solved}問クリア）",
+  "allDone": "すべてのレッスンが終わりました。何度でも復習できます。",
+  "empty": "レッスンはまだありません。"
+}

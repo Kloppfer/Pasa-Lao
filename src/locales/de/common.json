@@ -1,4 +1,17 @@
 {
   "appName": "Pasa Lao",
-  "lessonCount": "Lektionen: {count}"
+  "appNameLao": "ພາສາລາວ",
+  "pageTitle": "{title} – Pasa Lao",
+  "navLabel": "Bereiche",
+  "navLearn": "Lernen",
+  "navSettings": "Einstellungen",
+  "backToPath": "Zurück zum Lernpfad",
+  "romanization": "Umschrift",
+  "polite": "höflich",
+  "casual": "locker",
+  "memoryNotice": "Dieser Browser speichert deinen Fortschritt nicht dauerhaft. Er geht verloren, sobald du die App schließt. Öffne sie in einem normalen Fenster statt im privaten Modus.",
+  "updateReady": "Eine neue Version ist da.",
+  "updateNow": "Jetzt laden",
+  "startError": "Die App konnte nicht starten. Lade die Seite neu.",
+  "reload": "Neu laden"
 }

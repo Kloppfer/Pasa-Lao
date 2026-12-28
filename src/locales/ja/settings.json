@@ -1,0 +1,11 @@
+{
+  "title": "設定",
+  "language": "表示言語",
+  "languageSystem": "端末の設定に合わせる",
+  "romanizationHint": "ラオス語の下にローマ字の読み方を表示します。レッスンの中でも切り替えられます。",
+  "storage": "学習の記録",
+  "storageOk": "学習の記録はこの端末の中だけに保存されます。ブラウザのデータを消すと、記録も消えます。",
+  "font": "フォント",
+  "fontText": "ラオス文字にはNoto Sans Laoを使っています。ライセンスはSIL Open Font License 1.1です。",
+  "fontLicense": "ライセンス全文を表示する（英語）"
+}

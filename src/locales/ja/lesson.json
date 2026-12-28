@@ -1,0 +1,18 @@
+{
+  "words": "新しい単語",
+  "letters": "新しい文字",
+  "sentences": "例文",
+  "grammar": "文のしくみ",
+  "consonant": "子音",
+  "vowel": "母音",
+  "tone-mark": "声調記号",
+  "sound": "音：",
+  "letterName": "名前：",
+  "letterNameMeaning": "（{meaning}）",
+  "letterExample": "使われている単語：",
+  "startRegion": "練習",
+  "start": "練習を始める",
+  "resumeQuestion": "{total}問中{solved}問が終わっています。続きから始めますか。最初からやり直しますか。",
+  "resume": "続ける",
+  "restart": "最初から"
+}

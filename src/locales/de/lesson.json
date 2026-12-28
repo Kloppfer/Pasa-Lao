@@ -1,0 +1,18 @@
+{
+  "words": "Neue Wörter",
+  "letters": "Neue Zeichen",
+  "sentences": "Sätze",
+  "grammar": "So funktioniert der Satz",
+  "consonant": "Konsonant",
+  "vowel": "Vokal",
+  "tone-mark": "Tonzeichen",
+  "sound": "Laut:",
+  "letterName": "Name:",
+  "letterNameMeaning": "({meaning})",
+  "letterExample": "Zum Beispiel in",
+  "startRegion": "Üben",
+  "start": "Üben",
+  "resumeQuestion": "Du hast schon {solved} von {total} Aufgaben gelöst. Weitermachen oder neu beginnen?",
+  "resume": "Weitermachen",
+  "restart": "Neu beginnen"
+}

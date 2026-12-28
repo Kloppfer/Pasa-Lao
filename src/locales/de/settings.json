@@ -1,0 +1,11 @@
+{
+  "title": "Einstellungen",
+  "language": "Sprache",
+  "languageSystem": "Wie auf dem Gerät",
+  "romanizationHint": "Zeigt die lateinische Schreibweise unter laotischen Wörtern. Du kannst sie auch in jeder Lektion umschalten.",
+  "storage": "Dein Fortschritt",
+  "storageOk": "Dein Fortschritt liegt nur auf diesem Gerät. Wenn du die Browserdaten löschst, ist er weg.",
+  "font": "Schriftart",
+  "fontText": "Die laotische Schrift ist Noto Sans Lao. Sie steht unter der SIL Open Font License 1.1.",
+  "fontLicense": "Lizenztext anzeigen (Englisch)"
+}

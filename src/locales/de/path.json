@@ -1,0 +1,9 @@
+{
+  "title": "Lernpfad",
+  "lessonPrefix": "Lektion {number}:",
+  "next": "Als Nächstes dran",
+  "done": "Abgeschlossen",
+  "started": "Angefangen, {solved} von {total} Aufgaben gelöst",
+  "allDone": "Du hast alle Lektionen abgeschlossen. Wiederhole sie, so oft du magst.",
+  "empty": "Hier sind noch keine Lektionen."
+}
