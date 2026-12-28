@@ -64,12 +64,12 @@ test('locale detection', () => {
 test('texts by key, with placeholders and fallbacks', () => {
   setLocale('ja');
   assert.equal(getLocale(), 'ja');
-  assert.equal(t('common.lessonCount', { count: 2 }), 'レッスン数：2');
+  assert.equal(t('common.pageTitle', { title: 'X' }), 'X – Pasa Lao');
   assert.equal(t('common.missing'), 'common.missing');
   assert.equal(t('nothing'), 'nothing');
   assert.equal(t('common.toString'), 'common.toString');
   assert.equal(localize({ de: 'Haus', ja: '家' }), '家');
   setLocale('de');
-  assert.equal(t('common.lessonCount'), 'Lektionen: {count}');
+  assert.equal(t('common.pageTitle'), '{title} – Pasa Lao');
   assert.equal(localize({ de: 'Haus', ja: '家' }), 'Haus');
 });

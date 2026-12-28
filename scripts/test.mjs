@@ -36,4 +36,4 @@ if (existsSync(join(root, 'scripts', 'check-content.mjs'))) {
 }
 
 run('Locale keys', ['scripts/check-locales.mjs']);
-run('Unit tests', ['--test', 'tests/unit/*.test.ts']);
+run('Unit tests', ['--test', 'tests/unit/*.test.ts', 'tests/ui/*.test.ts']);
