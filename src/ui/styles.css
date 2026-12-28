@@ -1,0 +1,11 @@
+/* Placeholder styles, to be replaced by the UI task. */
+@font-face {
+  font-family: 'Noto Sans Lao';
+  src: url('./fonts/NotoSansLao.ttf') format('truetype');
+  font-display: swap;
+}
+
+body {
+  margin: 1rem;
+  font-family: system-ui, 'Noto Sans Lao', sans-serif;
+}
