@@ -12,6 +12,7 @@ export interface Word {
   register: Register;
   note?: Localized;
   audio?: string; // reserved for a later milestone
+  conflictsWith?: string[]; // ids of words never offered together with this one in one exercise
 }
 
 export interface Letter {
@@ -36,6 +37,8 @@ export interface Sentence {
   meaning: Localized;
   register: Register;
   counterpartId?: string; // same sentence in the other register
+  alternatives?: string[][]; // further accepted answers, lao text per position, built from own tokens only
+  blockedDistractors?: string[]; // lao tokens that would make another arguable answer possible
 }
 
 export interface GrammarNote {
@@ -83,6 +86,7 @@ export type Exercise =
       register: Register;
       bank: { id: string; token: SentenceToken }[]; // shuffled, may include distractors
       solution: string[]; // lao text per position; equal tokens are interchangeable
+      alternatives: string[][]; // further accepted answers, may be empty
     };
 
 export type Answer =

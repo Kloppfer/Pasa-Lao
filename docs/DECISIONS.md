@@ -27,3 +27,7 @@
 | 2026-12-28 | Aussehen: laotische Textilien | Nutzerwahl | schlicht, verspielt |
 | 2026-12-28 | Umschrift an, ausblendbar | Nutzerwahl | erst auf Tipp, automatisch ausblenden |
 | 2026-12-28 | Noto Sans Lao wird beigelegt | Nutzerwahl, einheitliche Darstellung | Looped-Variante, Geräteschrift |
+| 2026-12-28 | Annahme: lockere Sätze auf Japanisch in echter Umgangssprache, Oberfläche bleibt です・ます | sonst ist der Unterschied höflich/locker auf Japanisch kaum sichtbar | です・ます mit Klammerzusatz |
+| 2026-12-28 | Annahme: Sätzebauen nimmt mehrere richtige Antworten an | Pronomen und Reihenfolge sind im Laotischen oft frei | nur eine Lösung |
+| 2026-12-28 | Annahme: ເປັນ statt ແມ່ນ bei "Ich bin Japaner/in" | Quellen uneins, ເປັນ ist bei Personen unstrittig | ແມ່ນ |
+| 2026-12-28 | Annahme: ໂຕ bleibt als lockeres "du" | Beleg fehlt, steht oben auf der Prüfliste für Muttersprachler | weglassen |

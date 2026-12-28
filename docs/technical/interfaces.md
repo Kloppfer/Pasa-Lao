@@ -7,6 +7,8 @@ Typen: `src/core/types.ts`. Nur die Leitung ändert diese Datei und die Typen.
 - `content/lessons/lesson-01.json`, `lesson-02.json`: je ein Objekt vom Typ `Lesson`
 - Alle Texte in `Localized` haben nicht leere Werte für `de` und `ja`
 - Je Lektion hat jedes Wort und jedes Zeichen mindestens 2 andere mit anderem Laotisch und anderer Bedeutung (de und ja) bzw. anderem Laut
+- `Sentence.alternatives`: weitere richtige Antworten, nur aus eigenen Bausteinen, z. B. ohne Pronomen. `blockedDistractors`: Bausteine, die eine weitere vertretbare Antwort ermöglichen würden
+- `Word.conflictsWith`: Wörter, die nie gemeinsam in einer Aufgabe stehen, wirkt in beide Richtungen
 - IDs sind über alle Lektionen eindeutig und bleiben für immer gleich, der Fortschritt hängt daran
 - Umschriftregeln stehen in `docs/technical/romanization.md`
 - `scripts/check-content.mjs` prüft alle Lektionen, Exit-Code 1 bei Fehlern
@@ -20,6 +22,7 @@ Typen: `src/core/types.ts`. Nur die Leitung ändert diese Datei und die Typen.
   - `submitAnswer(state, answer): { state: SessionState; correct: boolean; solution: Exercise }`
   - Rein, verändert den Eingang nicht. Falsches wandert ans Ende der Warteschlange. `pairs` gilt immer als gelöst, Fehler zählen mit
   - Unpassende Antwortart oder beendete Sitzung: `Error`
+- `build` ist richtig, wenn die Antwort `solution` oder einer der `alternatives` entspricht
 - `resume.ts`: `resumeSession(lesson, saved: unknown): SessionState | null`, nach `getSession` aufrufen, bei `null` neu starten
 - `path.ts`: `recommendedLessonId(lessons, progress): string | null`, erste nicht abgeschlossene Lektion
 - Bei `letter-to-sound` und `sound-to-letter` steht der Laut in `romanization` und bleibt auch bei ausgeblendeter Umschrift sichtbar
