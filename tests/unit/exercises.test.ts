@@ -102,3 +102,19 @@ test('real content, if present', { skip: lessons.length === 0 && 'no lessons in 
     }
   }
 });
+
+test('sentence banks never offer tokens that only occur in the opposite register', () => {
+  for (const source of lessons) {
+    for (const seed of seeds) {
+      for (const exercise of createExercises(source, seeded(seed))) {
+        if (exercise.kind !== 'build' || exercise.register === 'neutral') continue;
+        const allowed = new Set(
+          source.sentences
+            .filter((s) => s.register === 'neutral' || s.register === exercise.register)
+            .flatMap((s) => s.tokens.map((t) => t.lao)),
+        );
+        assert.ok(exercise.bank.every((entry) => allowed.has(entry.token.lao)), exercise.id);
+      }
+    }
+  }
+});

@@ -1,0 +1,463 @@
+{
+  "id": "lesson-02",
+  "order": 2,
+  "title": {
+    "de": "Sich vorstellen",
+    "ja": "自己紹介"
+  },
+  "description": {
+    "de": "Du sagst, wie du heißt und woher du kommst, und fragst andere danach.",
+    "ja": "名前と出身を伝え、相手にもたずねます。"
+  },
+  "words": [
+    {
+      "id": "w-khoy",
+      "lao": "ຂ້ອຍ",
+      "romanization": "khɔ̀ɔi",
+      "meaning": {
+        "de": "ich",
+        "ja": "私"
+      },
+      "register": "neutral",
+      "note": {
+        "de": "Passt fast immer. Sehr höflich, etwa zu deutlich Älteren, sagst du ຂ້ານ້ອຍ.",
+        "ja": "ほとんどの場面で使えます。ずっと年上の人などに、とても丁寧に話すときはຂ້ານ້ອຍと言います。"
+      }
+    },
+    {
+      "id": "w-sue",
+      "lao": "ຊື່",
+      "romanization": "sʉ̄ʉ",
+      "meaning": {
+        "de": "heißen, Name",
+        "ja": "名前（は〜だ）"
+      },
+      "register": "neutral"
+    },
+    {
+      "id": "w-nyang",
+      "lao": "ຫຍັງ",
+      "romanization": "nyǎng",
+      "meaning": {
+        "de": "was",
+        "ja": "何"
+      },
+      "register": "neutral"
+    },
+    {
+      "id": "w-machak",
+      "lao": "ມາຈາກ",
+      "romanization": "máa-chàak",
+      "meaning": {
+        "de": "kommen aus",
+        "ja": "〜から来る"
+      },
+      "register": "neutral",
+      "note": {
+        "de": "Im Alltag hörst du dafür auch ມາແຕ່.",
+        "ja": "日常会話ではມາແຕ່もよく聞きます。"
+      }
+    },
+    {
+      "id": "w-sai",
+      "lao": "ໃສ",
+      "romanization": "sǎi",
+      "meaning": {
+        "de": "wo, woher",
+        "ja": "どこ"
+      },
+      "register": "neutral"
+    },
+    {
+      "id": "w-pathet",
+      "lao": "ປະເທດ",
+      "romanization": "pa-thêet",
+      "meaning": {
+        "de": "Land, Staat",
+        "ja": "国"
+      },
+      "register": "neutral",
+      "note": {
+        "de": "Steht vor dem Ländernamen, kann beim Sprechen aber wegfallen.",
+        "ja": "国の名前の前に置きます。会話では省いてもかまいません。"
+      }
+    },
+    {
+      "id": "w-khon",
+      "lao": "ຄົນ",
+      "romanization": "khón",
+      "meaning": {
+        "de": "Mensch, Person",
+        "ja": "人"
+      },
+      "register": "neutral",
+      "note": {
+        "de": "Mit einem Ländernamen dahinter nennst du die Herkunft: ຄົນລາວ heißt „Laotin“ oder „Laote“.",
+        "ja": "後ろに国の名前を付けると「〜人」になります。ຄົນລາວは「ラオス人」です。"
+      }
+    },
+    {
+      "id": "w-germany",
+      "lao": "ເຢຍລະມັນ",
+      "romanization": "yǐa-la-mán",
+      "meaning": {
+        "de": "Deutschland, deutsch",
+        "ja": "ドイツ（の）"
+      },
+      "register": "neutral"
+    },
+    {
+      "id": "w-japan",
+      "lao": "ຍີ່ປຸ່ນ",
+      "romanization": "nyīi-pūn",
+      "meaning": {
+        "de": "Japan, japanisch",
+        "ja": "日本（の）"
+      },
+      "register": "neutral"
+    },
+    {
+      "id": "w-lao",
+      "lao": "ລາວ",
+      "romanization": "láao",
+      "meaning": {
+        "de": "Laos, laotisch",
+        "ja": "ラオス（の）"
+      },
+      "register": "neutral",
+      "note": {
+        "de": "Dasselbe Wort heißt auch „er“ oder „sie“. Was gemeint ist, zeigt der Satz.",
+        "ja": "「彼」「彼女」という意味もあります。どちらかは文から分かります。"
+      }
+    }
+  ],
+  "letters": [
+    {
+      "id": "c-kho-khai",
+      "lao": "ຂ",
+      "kind": "consonant",
+      "name": {
+        "lao": "ຂໍໄຂ່",
+        "romanization": "khɔ̌ɔ-khāi",
+        "meaning": {
+          "de": "kh wie Ei",
+          "ja": "「卵」のkh"
+        }
+      },
+      "sound": "kh",
+      "hint": {
+        "de": "k mit deutlichem Hauch wie in „Kopf“.",
+        "ja": "息を強く出す「カ」の子音です。"
+      },
+      "exampleWordId": "w-khoy"
+    },
+    {
+      "id": "c-cho-chok",
+      "lao": "ຈ",
+      "kind": "consonant",
+      "name": {
+        "lao": "ຈໍຈອກ",
+        "romanization": "chɔ̌ɔ-chɔ̀ɔk",
+        "meaning": {
+          "de": "ch wie Trinkglas",
+          "ja": "「コップ」のch"
+        }
+      },
+      "sound": "ch",
+      "hint": {
+        "de": "Etwa tj, weicher als „tsch“ und ohne Hauch.",
+        "ja": "「チャ」の子音に近く、息は強く出しません。"
+      },
+      "exampleWordId": "w-machak"
+    },
+    {
+      "id": "c-mo-maew",
+      "lao": "ມ",
+      "kind": "consonant",
+      "name": {
+        "lao": "ມໍແມວ",
+        "romanization": "mɔ́ɔ-mɛ́ɛo",
+        "meaning": {
+          "de": "m wie Katze",
+          "ja": "「ネコ」のm"
+        }
+      },
+      "sound": "m",
+      "hint": {
+        "de": "Wie m in „Mama“.",
+        "ja": "「マ」の子音です。"
+      },
+      "exampleWordId": "w-machak"
+    },
+    {
+      "id": "c-lo-ling",
+      "lao": "ລ",
+      "kind": "consonant",
+      "name": {
+        "lao": "ລໍລີງ",
+        "romanization": "lɔ́ɔ-líing",
+        "meaning": {
+          "de": "l wie Affe",
+          "ja": "「サル」のl"
+        }
+      },
+      "sound": "l",
+      "hint": {
+        "de": "Wie l in „Land“.",
+        "ja": "舌先を上の歯ぐきに付けたまま出すlの音です。"
+      },
+      "exampleWordId": "w-lao"
+    },
+    {
+      "id": "v-ueue",
+      "lao": "◌ື",
+      "kind": "vowel",
+      "sound": "ʉʉ",
+      "hint": {
+        "de": "Langes u, aber mit breiten statt runden Lippen. Steht über dem Konsonanten.",
+        "ja": "唇を丸めず、横に引いて「ウー」と長く言います。子音の上に書きます。"
+      },
+      "exampleWordId": "w-sue"
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s-your-name-polite",
+      "tokens": [
+        {
+          "lao": "ເຈົ້າ",
+          "romanization": "châo",
+          "gloss": {
+            "de": "du / Sie (höflich)",
+            "ja": "あなた（丁寧）"
+          }
+        },
+        {
+          "lao": "ຊື່",
+          "romanization": "sʉ̄ʉ",
+          "gloss": {
+            "de": "heißen",
+            "ja": "名前は〜だ"
+          }
+        },
+        {
+          "lao": "ຫຍັງ",
+          "romanization": "nyǎng",
+          "gloss": {
+            "de": "was",
+            "ja": "何"
+          }
+        }
+      ],
+      "meaning": {
+        "de": "Wie heißen Sie?",
+        "ja": "お名前は何ですか。"
+      },
+      "register": "polite",
+      "counterpartId": "s-your-name-casual"
+    },
+    {
+      "id": "s-your-name-casual",
+      "tokens": [
+        {
+          "lao": "ໂຕ",
+          "romanization": "tǒo",
+          "gloss": {
+            "de": "du (locker)",
+            "ja": "あなた（親しい相手）"
+          }
+        },
+        {
+          "lao": "ຊື່",
+          "romanization": "sʉ̄ʉ",
+          "gloss": {
+            "de": "heißen",
+            "ja": "名前は〜だ"
+          }
+        },
+        {
+          "lao": "ຫຍັງ",
+          "romanization": "nyǎng",
+          "gloss": {
+            "de": "was",
+            "ja": "何"
+          }
+        }
+      ],
+      "meaning": {
+        "de": "Wie heißt du?",
+        "ja": "名前は何ですか。（友だちに）"
+      },
+      "register": "casual",
+      "counterpartId": "s-your-name-polite"
+    },
+    {
+      "id": "s-my-name",
+      "tokens": [
+        {
+          "lao": "ຂ້ອຍ",
+          "romanization": "khɔ̀ɔi",
+          "gloss": {
+            "de": "ich",
+            "ja": "私"
+          }
+        },
+        {
+          "lao": "ຊື່",
+          "romanization": "sʉ̄ʉ",
+          "gloss": {
+            "de": "heißen",
+            "ja": "名前は〜だ"
+          }
+        },
+        {
+          "lao": "ນ້ອຍ",
+          "romanization": "nɔ̂ɔi",
+          "gloss": {
+            "de": "Noi (Name)",
+            "ja": "ノーイ（名前）"
+          }
+        }
+      ],
+      "meaning": {
+        "de": "Ich heiße Noi.",
+        "ja": "私の名前はノーイです。"
+      },
+      "register": "neutral"
+    },
+    {
+      "id": "s-where-from",
+      "tokens": [
+        {
+          "lao": "ເຈົ້າ",
+          "romanization": "châo",
+          "gloss": {
+            "de": "du / Sie (höflich)",
+            "ja": "あなた（丁寧）"
+          }
+        },
+        {
+          "lao": "ມາຈາກ",
+          "romanization": "máa-chàak",
+          "gloss": {
+            "de": "kommen aus",
+            "ja": "〜から来る"
+          }
+        },
+        {
+          "lao": "ໃສ",
+          "romanization": "sǎi",
+          "gloss": {
+            "de": "wo",
+            "ja": "どこ"
+          }
+        }
+      ],
+      "meaning": {
+        "de": "Woher kommen Sie?",
+        "ja": "どちらからいらっしゃいましたか。"
+      },
+      "register": "polite"
+    },
+    {
+      "id": "s-from-germany",
+      "tokens": [
+        {
+          "lao": "ຂ້ອຍ",
+          "romanization": "khɔ̀ɔi",
+          "gloss": {
+            "de": "ich",
+            "ja": "私"
+          }
+        },
+        {
+          "lao": "ມາຈາກ",
+          "romanization": "máa-chàak",
+          "gloss": {
+            "de": "kommen aus",
+            "ja": "〜から来る"
+          }
+        },
+        {
+          "lao": "ປະເທດ",
+          "romanization": "pa-thêet",
+          "gloss": {
+            "de": "Land",
+            "ja": "国"
+          }
+        },
+        {
+          "lao": "ເຢຍລະມັນ",
+          "romanization": "yǐa-la-mán",
+          "gloss": {
+            "de": "Deutschland",
+            "ja": "ドイツ"
+          }
+        }
+      ],
+      "meaning": {
+        "de": "Ich komme aus Deutschland.",
+        "ja": "私はドイツから来ました。"
+      },
+      "register": "neutral"
+    },
+    {
+      "id": "s-im-japanese",
+      "tokens": [
+        {
+          "lao": "ຂ້ອຍ",
+          "romanization": "khɔ̀ɔi",
+          "gloss": {
+            "de": "ich",
+            "ja": "私"
+          }
+        },
+        {
+          "lao": "ແມ່ນ",
+          "romanization": "mɛ̄ɛn",
+          "gloss": {
+            "de": "sein",
+            "ja": "〜だ"
+          }
+        },
+        {
+          "lao": "ຄົນ",
+          "romanization": "khón",
+          "gloss": {
+            "de": "Mensch",
+            "ja": "人"
+          }
+        },
+        {
+          "lao": "ຍີ່ປຸ່ນ",
+          "romanization": "nyīi-pūn",
+          "gloss": {
+            "de": "Japan",
+            "ja": "日本"
+          }
+        }
+      ],
+      "meaning": {
+        "de": "Ich bin Japaner/in.",
+        "ja": "私は日本人です。"
+      },
+      "register": "neutral"
+    }
+  ],
+  "grammar": {
+    "title": {
+      "de": "Fragewörter stehen hinten",
+      "ja": "質問のことばは後ろに置く"
+    },
+    "body": {
+      "de": "ຫຍັງ „was“ und ໃສ „wo“ stehen dort, wo in der Antwort die Auskunft steht. Tausche in der Antwort das Fragewort gegen deinen Namen oder dein Land. Verben verändern sich dabei nie.",
+      "ja": "ຫຍັງ「何」とໃສ「どこ」は、答えが入る場所に置きます。答えるときは、そこを自分の名前や国に入れ替えます。動詞の形は変わりません。"
+    },
+    "exampleSentenceIds": [
+      "s-your-name-polite",
+      "s-my-name",
+      "s-where-from",
+      "s-from-germany"
+    ]
+  }
+}

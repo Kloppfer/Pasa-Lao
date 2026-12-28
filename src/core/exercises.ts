@@ -81,7 +81,10 @@ function buildExercise(lesson: Lesson, sentence: Sentence, random: Random): Exer
   );
   const forbidden = [sentence, ...counterparts].flatMap((entry) => entry.tokens);
   const distractors: SentenceToken[] = [];
-  for (const token of shuffle(lesson.sentences.flatMap((entry) => entry.tokens), random)) {
+  // Tokens of the opposite register (e.g. the other word for "you") would also be arguable answers.
+  const opposite = sentence.register === 'polite' ? 'casual' : sentence.register === 'casual' ? 'polite' : null;
+  const sources = lesson.sentences.filter((other) => other.register !== opposite);
+  for (const token of shuffle(sources.flatMap((entry) => entry.tokens), random)) {
     if (distractors.length === MAX_DISTRACTORS) break;
     if ([...forbidden, ...distractors].every((other) => !sharesMeaning(other, token))) distractors.push(token);
   }

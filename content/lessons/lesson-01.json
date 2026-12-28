@@ -1,0 +1,445 @@
+{
+  "id": "lesson-01",
+  "order": 1,
+  "title": {
+    "de": "Begrüßen und Danke sagen",
+    "ja": "あいさつとお礼"
+  },
+  "description": {
+    "de": "Du begrüßt jemanden, fragst, wie es geht, bedankst und verabschiedest dich.",
+    "ja": "あいさつをして、元気かどうかをたずね、お礼と別れのことばを言います。"
+  },
+  "words": [
+    {
+      "id": "w-sabaidee",
+      "lao": "ສະບາຍດີ",
+      "romanization": "sa-bǎai-dǐi",
+      "meaning": {
+        "de": "hallo, guten Tag",
+        "ja": "こんにちは"
+      },
+      "register": "neutral",
+      "note": {
+        "de": "Passt zu jeder Tageszeit und bei allen. Bedeutet auch: Es geht mir gut.",
+        "ja": "一日中、だれにでも使えます。「元気です」という意味もあります。"
+      }
+    },
+    {
+      "id": "w-khopchai",
+      "lao": "ຂອບໃຈ",
+      "romanization": "khɔ̀ɔp-chǎi",
+      "meaning": {
+        "de": "danke",
+        "ja": "ありがとう"
+      },
+      "register": "neutral"
+    },
+    {
+      "id": "w-bopennyang",
+      "lao": "ບໍ່ເປັນຫຍັງ",
+      "romanization": "bɔ̄ɔ-pěn-nyǎng",
+      "meaning": {
+        "de": "keine Ursache, macht nichts",
+        "ja": "どういたしまして、大丈夫です"
+      },
+      "register": "neutral",
+      "note": {
+        "de": "Antwort auf „danke“ und auf „Entschuldigung“.",
+        "ja": "お礼にも、おわびにも、この返事が使えます。"
+      }
+    },
+    {
+      "id": "w-di",
+      "lao": "ດີ",
+      "romanization": "dǐi",
+      "meaning": {
+        "de": "gut",
+        "ja": "良い"
+      },
+      "register": "neutral"
+    },
+    {
+      "id": "w-lai",
+      "lao": "ຫຼາຍ",
+      "romanization": "lǎai",
+      "meaning": {
+        "de": "sehr, viel",
+        "ja": "とても、たくさん"
+      },
+      "register": "neutral",
+      "note": {
+        "de": "Steht hinter dem Wort, das es verstärkt.",
+        "ja": "強めることばの後ろに置きます。"
+      }
+    },
+    {
+      "id": "w-maen",
+      "lao": "ແມ່ນ",
+      "romanization": "mɛ̄ɛn",
+      "meaning": {
+        "de": "ja, stimmt",
+        "ja": "はい、そうです"
+      },
+      "register": "neutral",
+      "note": {
+        "de": "Bestätigt etwas. Auf Fragen mit einem Verb wiederholst du oft einfach das Verb.",
+        "ja": "内容が正しいと認める返事です。動詞を使った質問には、その動詞をくり返して答えることが多いです。"
+      }
+    },
+    {
+      "id": "w-bo",
+      "lao": "ບໍ່",
+      "romanization": "bɔ̄ɔ",
+      "meaning": {
+        "de": "nein, nicht",
+        "ja": "いいえ、〜ない"
+      },
+      "register": "neutral"
+    },
+    {
+      "id": "w-chao",
+      "lao": "ເຈົ້າ",
+      "romanization": "châo",
+      "meaning": {
+        "de": "du / Sie (höflich)",
+        "ja": "あなた（丁寧）"
+      },
+      "register": "polite",
+      "note": {
+        "de": "Sichere Wahl bei Erwachsenen etwa in deinem Alter. Deutlich Ältere sprichst du lieber mit einem Familienwort an, zum Beispiel ອ້າຍ (großer Bruder) oder ເອື້ອຍ (große Schwester). Allein als Antwort heißt ເຈົ້າ höflich „ja“.",
+        "ja": "年の近い大人に安心して使えます。年上の人には、ອ້າຍ（お兄さん）やເອື້ອຍ（お姉さん）など、家族の呼び方を使うほうが自然です。返事としてເຈົ້າだけを言うと、丁寧な「はい」になります。"
+      }
+    },
+    {
+      "id": "w-to",
+      "lao": "ໂຕ",
+      "romanization": "tǒo",
+      "meaning": {
+        "de": "du (locker)",
+        "ja": "あなた（親しい相手）"
+      },
+      "register": "casual",
+      "note": {
+        "de": "Nur unter engen Freunden etwa im gleichen Alter. Nicht zu Älteren oder Fremden sagen.",
+        "ja": "年の近い親しい友だちにだけ使います。年上の人や初めて会う人には使いません。"
+      }
+    },
+    {
+      "id": "w-doe",
+      "lao": "ເດີ",
+      "romanization": "də̌ə",
+      "meaning": {
+        "de": "Endwort, macht den Satz freundlich",
+        "ja": "〜ね（文末でやわらかくする）"
+      },
+      "register": "casual",
+      "note": {
+        "de": "Klingt herzlich und locker. Bei Älteren oder Vorgesetzten lässt du es besser weg.",
+        "ja": "親しみのある言い方です。年上の人や目上の人には使わないほうが安心です。"
+      }
+    },
+    {
+      "id": "w-lakon",
+      "lao": "ລາກ່ອນ",
+      "romanization": "láa-kɔ̄ɔn",
+      "meaning": {
+        "de": "auf Wiedersehen",
+        "ja": "さようなら"
+      },
+      "register": "neutral",
+      "note": {
+        "de": "Klingt etwas förmlich, eher bei einem längeren Abschied.",
+        "ja": "少し改まった言い方で、しばらく会わないときによく合います。"
+      }
+    }
+  ],
+  "letters": [
+    {
+      "id": "c-so-sua",
+      "lao": "ສ",
+      "kind": "consonant",
+      "name": {
+        "lao": "ສໍເສືອ",
+        "romanization": "sɔ̌ɔ-sʉ̌a",
+        "meaning": {
+          "de": "s wie Tiger",
+          "ja": "「トラ」のs"
+        }
+      },
+      "sound": "s",
+      "hint": {
+        "de": "Scharfes s wie in „Tasse“.",
+        "ja": "「サ」の子音です。"
+      },
+      "exampleWordId": "w-sabaidee"
+    },
+    {
+      "id": "c-bo-bae",
+      "lao": "ບ",
+      "kind": "consonant",
+      "name": {
+        "lao": "ບໍແບ້",
+        "romanization": "bɔ̌ɔ-bɛ̂ɛ",
+        "meaning": {
+          "de": "b wie Ziege",
+          "ja": "「ヤギ」のb"
+        }
+      },
+      "sound": "b",
+      "hint": {
+        "de": "Wie b in „Ball“. Am Silbenende klingt es wie p.",
+        "ja": "「バ」の子音です。音節の終わりではpになり、息は出しません。"
+      },
+      "exampleWordId": "w-bo"
+    },
+    {
+      "id": "c-do-dek",
+      "lao": "ດ",
+      "kind": "consonant",
+      "name": {
+        "lao": "ດໍເດັກ",
+        "romanization": "dɔ̌ɔ-dék",
+        "meaning": {
+          "de": "d wie Kind",
+          "ja": "「子ども」のd"
+        }
+      },
+      "sound": "d",
+      "hint": {
+        "de": "Wie d in „Dach“. Am Silbenende klingt es wie t.",
+        "ja": "「ダ」の子音です。音節の終わりではtになり、息は出しません。"
+      },
+      "exampleWordId": "w-di"
+    },
+    {
+      "id": "v-aa",
+      "lao": "◌າ",
+      "kind": "vowel",
+      "sound": "aa",
+      "hint": {
+        "de": "Langes a wie in „Tag“. Steht rechts vom Konsonanten.",
+        "ja": "長い「アー」です。子音の右に書きます。"
+      },
+      "exampleWordId": "w-lai"
+    },
+    {
+      "id": "v-ii",
+      "lao": "◌ີ",
+      "kind": "vowel",
+      "sound": "ii",
+      "hint": {
+        "de": "Langes i wie in „Liebe“. Steht über dem Konsonanten.",
+        "ja": "長い「イー」です。子音の上に書きます。"
+      },
+      "exampleWordId": "w-di"
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s-how-are-you-polite",
+      "tokens": [
+        {
+          "lao": "ເຈົ້າ",
+          "romanization": "châo",
+          "gloss": {
+            "de": "du / Sie (höflich)",
+            "ja": "あなた（丁寧）"
+          }
+        },
+        {
+          "lao": "ສະບາຍດີ",
+          "romanization": "sa-bǎai-dǐi",
+          "gloss": {
+            "de": "gut gehen",
+            "ja": "元気だ"
+          }
+        },
+        {
+          "lao": "ບໍ",
+          "romanization": "bɔ̌ɔ",
+          "gloss": {
+            "de": "Fragewort",
+            "ja": "〜か"
+          }
+        }
+      ],
+      "meaning": {
+        "de": "Wie geht es Ihnen?",
+        "ja": "お元気ですか。"
+      },
+      "register": "polite",
+      "counterpartId": "s-how-are-you-casual"
+    },
+    {
+      "id": "s-how-are-you-casual",
+      "tokens": [
+        {
+          "lao": "ໂຕ",
+          "romanization": "tǒo",
+          "gloss": {
+            "de": "du (locker)",
+            "ja": "あなた（親しい相手）"
+          }
+        },
+        {
+          "lao": "ສະບາຍດີ",
+          "romanization": "sa-bǎai-dǐi",
+          "gloss": {
+            "de": "gut gehen",
+            "ja": "元気だ"
+          }
+        },
+        {
+          "lao": "ບໍ",
+          "romanization": "bɔ̌ɔ",
+          "gloss": {
+            "de": "Fragewort",
+            "ja": "〜か"
+          }
+        }
+      ],
+      "meaning": {
+        "de": "Wie geht’s dir?",
+        "ja": "元気ですか。（友だちに）"
+      },
+      "register": "casual",
+      "counterpartId": "s-how-are-you-polite"
+    },
+    {
+      "id": "s-im-fine",
+      "tokens": [
+        {
+          "lao": "ສະບາຍດີ",
+          "romanization": "sa-bǎai-dǐi",
+          "gloss": {
+            "de": "gut gehen",
+            "ja": "元気だ"
+          }
+        },
+        {
+          "lao": "ຂອບໃຈ",
+          "romanization": "khɔ̀ɔp-chǎi",
+          "gloss": {
+            "de": "danke",
+            "ja": "ありがとう"
+          }
+        }
+      ],
+      "meaning": {
+        "de": "Mir geht es gut, danke.",
+        "ja": "元気です。ありがとうございます。"
+      },
+      "register": "neutral"
+    },
+    {
+      "id": "s-thanks-polite",
+      "tokens": [
+        {
+          "lao": "ຂອບໃຈ",
+          "romanization": "khɔ̀ɔp-chǎi",
+          "gloss": {
+            "de": "danke",
+            "ja": "ありがとう"
+          }
+        },
+        {
+          "lao": "ຫຼາຍໆ",
+          "romanization": "lǎai-lǎai",
+          "gloss": {
+            "de": "sehr (ໆ verdoppelt das Wort)",
+            "ja": "とても（ໆは前の語をくり返す）"
+          }
+        }
+      ],
+      "meaning": {
+        "de": "Ganz herzlichen Dank.",
+        "ja": "本当にありがとうございます。"
+      },
+      "register": "polite",
+      "counterpartId": "s-thanks-casual"
+    },
+    {
+      "id": "s-thanks-casual",
+      "tokens": [
+        {
+          "lao": "ຂອບໃຈ",
+          "romanization": "khɔ̀ɔp-chǎi",
+          "gloss": {
+            "de": "danke",
+            "ja": "ありがとう"
+          }
+        },
+        {
+          "lao": "ຫຼາຍ",
+          "romanization": "lǎai",
+          "gloss": {
+            "de": "sehr",
+            "ja": "とても"
+          }
+        },
+        {
+          "lao": "ເດີ",
+          "romanization": "də̌ə",
+          "gloss": {
+            "de": "(macht es freundlich)",
+            "ja": "〜ね"
+          }
+        }
+      ],
+      "meaning": {
+        "de": "Vielen Dank dir!",
+        "ja": "どうもありがとうございます。（友だちに）"
+      },
+      "register": "casual",
+      "counterpartId": "s-thanks-polite"
+    },
+    {
+      "id": "s-bye-casual",
+      "tokens": [
+        {
+          "lao": "ໄປ",
+          "romanization": "pǎi",
+          "gloss": {
+            "de": "gehen",
+            "ja": "行く"
+          }
+        },
+        {
+          "lao": "ກ່ອນ",
+          "romanization": "kɔ̄ɔn",
+          "gloss": {
+            "de": "zuerst, schon mal",
+            "ja": "先に"
+          }
+        },
+        {
+          "lao": "ເດີ",
+          "romanization": "də̌ə",
+          "gloss": {
+            "de": "(macht es freundlich)",
+            "ja": "〜ね"
+          }
+        }
+      ],
+      "meaning": {
+        "de": "Ich geh dann mal, tschüss!",
+        "ja": "お先に失礼しますね。（友だちに）"
+      },
+      "register": "casual"
+    }
+  ],
+  "grammar": {
+    "title": {
+      "de": "Fragen mit ບໍ",
+      "ja": "ບໍで質問する"
+    },
+    "body": {
+      "de": "Häng ບໍ ans Satzende, schon ist es eine Ja-Nein-Frage. Die Wortfolge bleibt gleich. Oft siehst du dafür auch die Schreibung ບໍ່. Verwechsle es nicht mit ບໍ່ „nicht“: Das steht vor dem Wort, das es verneint.",
+      "ja": "文の最後にບໍを付けると、「はい・いいえ」で答える質問になります。語順は変わりません。ບໍ່と書くこともよくあります。「〜ない」のບໍ່は、打ち消すことばの前に置くので、位置で区別できます。"
+    },
+    "exampleSentenceIds": [
+      "s-how-are-you-polite",
+      "s-how-are-you-casual"
+    ]
+  }
+}
